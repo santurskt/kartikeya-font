@@ -779,6 +779,7 @@ def main():
         ("dd_da",   21),   # द्द (cursive Nepali)
         ("dva",    140),   # द्व
         ("d_dha",   23),   # द्ध
+        ("dya",     37),   # द्य (native g037 'B')
         ("dra",    171),   # द्र
         ("tt_tta", 115),   # ट्ट
         ("tt_ttha",122),   # ट्ठ
@@ -1067,14 +1068,8 @@ def main():
         stripped = clip_contours_top(glyphs[gname][0], y_clip)
         return scale_contours(stripped, sx=sx, sy=sy, ox=0, oy=0, dx=dx, dy=dy)
 
-    # द्य (विद्या, विद्यालय, उद्योग, पद्य): द + right-tucked य
-    da_c, da_adv, _ = glyphs["da"]
-    ya_dx = da_adv - 255
-    ya_c_sub = scale_contours(glyphs["ya"][0], sx=0.82, sy=0.88, ox=0, oy=0, dx=ya_dx, dy=-15)
-    add_glyph("dya", da_c + ya_c_sub + [rect_contour(da_adv - 330, SHIRO_BOT, ya_dx + int(round(glyphs["ya"][1] * 0.82)) + OVERHANG_R, SHIRO_TOP)],
-              ya_dx + int(round(glyphs["ya"][1] * 0.82)), overlap=True)
-
     # द्म, द्भ, द्ग, द्ब (clean native-feeling tucked sub-glyphs without double shirorekha!)
+    da_c, da_adv, _ = glyphs["da"]
     da_body = clip_contours_bottom(da_c, -45)
     add_glyph("dma",  da_body + noshiro_sub("ma",  0.64, 0.62, 310, -470), max(da_adv, 310 + int(round(glyphs["ma"][1] * 0.64)) - 50), overlap=True)
     add_glyph("dbha", da_body + noshiro_sub("bha", 0.60, 0.60, 340, -460), max(da_adv, 340 + int(round(glyphs["bha"][1] * 0.60)) - 50), overlap=True)
@@ -1352,7 +1347,7 @@ def main():
         "dda_rakar", "ddha_rakar", "tta_rakar", "ttha_rakar",
     ]
     base_med = [
-        "ga", "gha", "ca", "tha", "dha", "na", "bha", "ma", "ya", "la", "sha", "sa",
+        "ga", "gha", "dya", "ca", "tha", "dha", "na", "bha", "ma", "ya", "la", "sha", "sa",
         "nna", "ssa", "nga", "lla", "ya.alt",
         "jha", "jha_rakar",
         "kha_rakar", "ga_rakar", "gha_rakar", "ca_rakar", "ja_rakar",
@@ -1368,7 +1363,7 @@ def main():
         "jha.alt1", "jha.alt2", "kssa_rakar", "jnya_rakar",
     ]
     base_xwide = [
-        "kta", "kka", "pta", "ssta", "sstha", "sstra", "dya", "dma", "dbha", "dga", "dba",
+        "kta", "kka", "pta", "ssta", "sstha", "sstra", "dma", "dbha", "dga", "dba",
     ]
 
     # Filter to existing glyphs
@@ -1422,7 +1417,7 @@ def main():
         "ba": 68, "bha": 72, "ma": 71, "ya": 82, "ra": 18, "la": 81, "va": 77,
         "sha": 93, "sa": 30, "ha": 91, "a": 70, "i": 50, "u": 83, "e": 51,
         "rVocalic": 38, "jnya": 20, "tra": 84, "shra": 33, "tta_ta": 52,
-        "dd_da": 21, "dva": 140, "d_dha": 23, "dra": 171, "tt_tta": 115,
+        "dd_da": 21, "dva": 140, "d_dha": 23, "dya": 37, "dra": 171, "tt_tta": 115,
         "tt_ttha": 122, "ngka": 119, "ngkha": 161, "ngga": 123, "ruu": 34,
         "matraAa": 73, "matraIi": 47,
     }
@@ -1450,7 +1445,7 @@ def main():
         elif bn in ("aa", "o", "au", "candraO", "shortO"):
             top_x = badv - adv_aa // 2 + 20
             bot_x = badv // 2
-        elif bn in ("nna", "ssa", "kssa", "ssta", "sstha", "sstra", "kta", "kka", "pta", "dya"):
+        elif bn in ("nna", "ssa", "kssa", "ssta", "sstha", "sstra", "kta", "kka", "pta"):
             top_x = badv - 275
             bot_x = badv - 320
         elif bn in ("jha", "jha_rakar"):
